@@ -15,8 +15,8 @@ Or, if you're planning to use this as a package:
 ```py
 from spaghettorm import Restaurant, RestaurantManager
 
-restaurant = Restaurant()
-manager = RestaurantManager(restaurant)
+restaurant = Restaurant()  # This stores the data about the restaurant and does the simulations
+manager = RestaurantManager(restaurant)  # This is the user interface
 
 manager.run()
 ```
