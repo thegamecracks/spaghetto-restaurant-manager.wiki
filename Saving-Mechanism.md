@@ -1,7 +1,7 @@
 The `Business` class provides two methods for saving and loading from files: `to_file()` and `from_file()`. Both of these take either a filepath or file-like object. `to_file()` also supports a "compressed" keyword argument to indicate whether the save should be compressed or not.
 
 ## Internals
-The business and all of the classes it uses (`Inventory`, `Loan`, `DishMenu`, etc.) are serialized to disk as JSON objects using `to_dict()` methods and a JSONEncoder subclass. On loading, a JSONDecoder subclass deserializes the object, does preliminary object conversions such as casting to `decimal.Decimal`, and then an object's `from_dict()` method converts values in the dictionary into other objects before instantiating itself with it.
+The business and all of the classes it uses (`Inventory`, `Loan`, `DishMenu`, etc.) are serialized to disk as JSON objects using `to_dict()` methods and a JSONEncoder subclass. When loading with the business, a JSONDecoder subclass deserializes the object, does literal conversions such as casting to `decimal.Decimal`, and then the business's `from_dict()` method converts nested objects in the dictionary before instantiating itself with it.
 
 The save file currently does not store version information.
 
