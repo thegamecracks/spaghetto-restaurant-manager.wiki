@@ -11,5 +11,5 @@ with manager.start_transaction():
     business.balance = decimal.Decimal('40000')
     manager.run()
 ```
-This will call `business.save_business()` when exiting the context manager even after an unhandled exception.
+This will call `manager.save_business()` when exiting the context manager even after an unhandled exception.
 Note however that this could lead to corrupt save files if an exception occurs during a non-atomic data modification of the business.
