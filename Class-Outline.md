@@ -42,7 +42,7 @@ An integer enumeration specifying how frequently the business should automatical
 A requirement that a business needs to meet to qualify for a loan/subsidy. It statically stores the loan's type of requirement, the optional lower and upper bounds for that requirement, and an optional description. If there is no description, it is automatically generated based on the other fields. It provides a `check(Business)` method that is used by `Loan` to check if a business qualifies for the particular requirement.
 
 ### LoanRequirementType
-An integer enumeration indicating the type of requirement a `LoanRequirement` is. It can check for monthly revenue, monthly expenses, or number of employees. Their values have no meaning but must not change as it would cause incompatibilities between saves.
+An integer enumeration indicating the type of requirement a `LoanRequirement` is. It can check for monthly revenue, monthly expenses, or number of employees. Their values have no meaning but are required to be consistent for saves.
 
 ### Manager
 This provides methods and settings on top of a `Business` related to describing objects in text form, looking up items, save management, and a `run()` method to start the user interface.
@@ -57,7 +57,7 @@ A subclass of `Manager` with its own methods for handling dishes.
 A dataclass storing info about a business's transaction. It has a title, the change in balance, the week it was done on, and the type of transaction.
 
 ### TransactionType
-An integer enumeration specifying the type of enumeration
+An integer enumeration specifying the type of a transaction. It can mark the transaction as a purchase (inventory), sales revenue, loan income/payment, or income from subsidy. Their values have no meaning but are required to be consistent for saves.
 
 # Entity Relationship Diagram
 ![Diagram of the relationships between classes](https://raw.githubusercontent.com/thegamecracks/spaghetto-restaurant-manager/main/images/wiki/SpaghettoER.svg)
