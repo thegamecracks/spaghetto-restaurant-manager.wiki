@@ -1,8 +1,5 @@
 This page outlines the purpose of all the classes provided (not related to UI).
 
-# Entity Relationship Diagram
-![Diagram of the relationships between classes](images/wiki/SpaghettoER.svg)
-
 # Classes
 
 ### Business
@@ -61,3 +58,6 @@ A dataclass storing info about a business's transaction. It has a title, the cha
 
 ### TransactionType
 An integer enumeration specifying the type of enumeration
+
+# Entity Relationship Diagram
+![Diagram of the relationships between classes](https://raw.githubusercontent.com/thegamecracks/spaghetto-restaurant-manager/main/images/wiki/SpaghettoER.svg)
