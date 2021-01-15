@@ -6,7 +6,7 @@ The business and all of the classes it uses (`Inventory`, `Loan`, `DishMenu`, et
 The save file currently does not store version information.
 
 ### Compression
-If you want the save to be compressed to reduce file size, or (as originally intended) to obfuscate the save to prevent tampering with it with a text editor, you can pass `compressed=True` keyword argument into the `to_file()` method, which dumps the JSON without indentation, encodes it in base64, and then compresses it with the zlib library. Note that the `compressed` parameter is not required when loading from the file; it will attempt both loading as plain JSON and as a compressed file.
+If you want the save to be compressed to reduce file size, or (as originally intended) to obfuscate the save to prevent tampering with it with a text editor, you can pass `compressed=True` keyword argument into the `to_file()` method, which dumps the JSON without indentation, encodes it in base64, and then compresses it with the zlib library. Note that the `compressed` parameter is not expected when loading from the file; it will attempt both loading as plain JSON and as a compressed file.
 
 ## Interface
 The `Manager` can store some of its own information on how the business should be saved, such as the save filepath and if it should be compressed. This info is used in the manager's `save_business()` and `reload_business()` methods. It however does not get included in the save, and is intended to be stored separately.
